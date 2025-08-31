@@ -1,4 +1,5 @@
 import sadPeopleSnowImage from "@assets/generated_images/Sad_people_in_snow_b748bc66.png";
+import beachSceneImage from "@assets/7t4oslnRI5OrtoCoStWux_1756660699404.jpg";
 
 export default function AboutSection() {
   return (
@@ -31,12 +32,12 @@ export default function AboutSection() {
               className="rounded-lg shadow-lg"
               data-testid="image-snow-contrast"
             />
-            {/* Stunning Florida sunset over calm ocean waters */}
+            {/* Beautiful Florida beach scene with palm trees and umbrellas */}
             <img 
-              src="https://images.unsplash.com/photo-1519046904884-53103b34b206?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
-              alt="Florida sunset over ocean" 
+              src={beachSceneImage}
+              alt="Beautiful Florida beach with palm trees and umbrellas" 
               className="rounded-lg shadow-lg mt-8"
-              data-testid="image-sunset"
+              data-testid="image-beach-scene"
             />
           </div>
         </div>
