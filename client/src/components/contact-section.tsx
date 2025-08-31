@@ -108,16 +108,6 @@ export default function ContactSection() {
                 </div>
               </div>
               
-              <div className="flex items-start space-x-4" data-testid="contact-address">
-                <div className="text-2xl">🏢</div>
-                <div>
-                  <h3 className="font-semibold text-foreground">Visit Our Office</h3>
-                  <p className="text-muted-foreground">
-                    123 Gulf Breeze Blvd<br />
-                    Pensacola, FL 32561
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
           
