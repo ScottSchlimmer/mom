@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactSchema } from "@shared/schema";
 import { z } from "zod";
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Contact form submission endpoint
@@ -15,18 +15,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Store contact in memory
       const contact = await storage.createContact(validatedData);
       
-      // Send email notification
+      // Send email notification via Resend
       try {
-        const transporter = nodemailer.createTransporter({
-          service: 'gmail',
-          auth: {
-            user: process.env.EMAIL_USER || 'no-reply@gulfbreezegroup.com',
-            pass: process.env.EMAIL_PASS || 'app-password'
-          }
-        });
+        const resend = new Resend(process.env.RESEND_API_KEY);
 
-        const mailOptions = {
-          from: process.env.EMAIL_USER || 'no-reply@gulfbreezegroup.com',
+        await resend.emails.send({
+          from: 'onboarding@resend.dev',
           to: 'StaceyUnderwood727@gmail.com',
           subject: `New Contact Form Submission from ${validatedData.name}`,
           html: `
@@ -39,9 +33,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             <hr>
             <p><em>Submitted on ${new Date().toLocaleString()}</em></p>
           `
-        };
-
-        await transporter.sendMail(mailOptions);
+        });
       } catch (emailError) {
         console.error('Email sending failed:', emailError);
         // Still return success to user since contact was stored
