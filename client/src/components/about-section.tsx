@@ -1,3 +1,5 @@
+import sadPeopleSnowImage from "@assets/generated_images/Sad_people_in_snow_b748bc66.png";
+
 export default function AboutSection() {
   return (
     <section id="about" className="py-20 bg-background" data-testid="about-section">
@@ -12,22 +14,22 @@ export default function AboutSection() {
             </p>
             <div className="grid grid-cols-2 gap-6">
               <div className="text-center" data-testid="stat-successful-moves">
-                <div className="text-3xl font-bold text-primary">500+</div>
+                <div className="text-3xl font-bold text-primary">1,000+</div>
                 <div className="text-sm text-muted-foreground">Successful Moves</div>
               </div>
               <div className="text-center" data-testid="stat-years-experience">
-                <div className="text-3xl font-bold text-primary">15+</div>
+                <div className="text-3xl font-bold text-primary">10+</div>
                 <div className="text-sm text-muted-foreground">Years Experience</div>
               </div>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            {/* Professional real estate team in modern office setting */}
+            {/* Sad people struggling in the snow - contrast to Florida lifestyle */}
             <img 
-              src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
-              alt="Professional real estate team" 
+              src={sadPeopleSnowImage}
+              alt="People struggling in cold winter weather" 
               className="rounded-lg shadow-lg"
-              data-testid="image-team"
+              data-testid="image-snow-contrast"
             />
             {/* Stunning Florida sunset over calm ocean waters */}
             <img 
