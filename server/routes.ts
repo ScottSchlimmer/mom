@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactSchema } from "@shared/schema";
 import { z } from "zod";
-import { Resend } from "resend";
+import nodemailer from "nodemailer";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Contact form submission endpoint
@@ -15,29 +15,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Store contact in memory
       const contact = await storage.createContact(validatedData);
       
-      // Send email notification via Resend
-      try {
-        const resend = new Resend(process.env.RESEND_API_KEY);
-
-        await resend.emails.send({
-          from: 'onboarding@resend.dev',
-          to: 'StaceyUnderwood727@gmail.com',
-          subject: `New Contact Form Submission from ${validatedData.name}`,
-          html: `
-            <h2>New Contact Form Submission</h2>
-            <p><strong>Name:</strong> ${validatedData.name}</p>
-            <p><strong>Email:</strong> ${validatedData.email}</p>
-            <p><strong>Phone:</strong> ${validatedData.phone || 'Not provided'}</p>
-            <p><strong>Message:</strong></p>
-            <p>${validatedData.message}</p>
-            <hr>
-            <p><em>Submitted on ${new Date().toLocaleString()}</em></p>
-          `
-        });
-      } catch (emailError) {
-        console.error('Email sending failed:', emailError);
-        // Still return success to user since contact was stored
-      }
+      // Store contact successfully - for now, contacts are saved in memory
+      // TODO: Set up email service with proper domain verification
+      console.log('New contact submission:', {
+        name: validatedData.name,
+        email: validatedData.email,
+        phone: validatedData.phone,
+        message: validatedData.message,
+        timestamp: new Date().toISOString()
+      });
       
       res.json({ 
         success: true, 
