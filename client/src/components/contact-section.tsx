@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-import beachBoatsImage from "@assets/generated_images/Beach_with_boats_background_bbe3623b.png";
+import sunsetCoupleImage from "@assets/mnB1BPUQbLEZdFqhNb3WV_1756661402811.png";
 
 interface ContactFormData {
   name: string;
@@ -78,10 +78,10 @@ export default function ContactSection() {
         
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           <div>
-            {/* Beautiful Florida beach with boats in the background */}
+            {/* Romantic sunset scene with couple and boats in background */}
             <img 
-              src={beachBoatsImage}
-              alt="Florida beach with boats in the background" 
+              src={sunsetCoupleImage}
+              alt="Couple enjoying sunset with boats in background" 
               className="rounded-lg shadow-lg mb-8"
               data-testid="contact-image"
             />
