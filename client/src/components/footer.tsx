@@ -40,13 +40,6 @@ export default function Footer() {
                 Services
               </button>
               <button 
-                onClick={() => scrollToSection("properties")}
-                className="block text-background/80 hover:text-background transition-colors"
-                data-testid="footer-link-properties"
-              >
-                Properties
-              </button>
-              <button 
                 onClick={() => scrollToSection("contact")}
                 className="block text-background/80 hover:text-background transition-colors"
                 data-testid="footer-link-contact"

@@ -39,21 +39,13 @@ export default function HeroSection() {
         >
           Your Warm-Weather Move, Made Effortless. You dream, we deliver.
         </p>
-        <div className="space-y-4 sm:space-y-0 sm:space-x-4 sm:flex sm:justify-center">
+        <div className="flex justify-center">
           <Button 
             onClick={() => scrollToSection("contact")}
             className="bg-accent text-accent-foreground hover:bg-accent/90 px-8 py-4 text-lg font-semibold shadow-lg"
             data-testid="button-start-move"
           >
             Start Your Move Today
-          </Button>
-          <Button 
-            onClick={() => scrollToSection("properties")}
-            variant="outline"
-            className="bg-white/20 text-white border-2 border-white/50 hover:bg-white/30 backdrop-blur-sm px-8 py-4 text-lg font-semibold"
-            data-testid="button-view-properties"
-          >
-            View Properties
           </Button>
         </div>
       </div>

@@ -74,13 +74,6 @@ export default function Navigation() {
                 Services
               </button>
               <button 
-                onClick={() => scrollToSection("properties")}
-                className="text-muted-foreground hover:text-primary transition-colors px-3 py-2 text-sm font-medium"
-                data-testid="nav-properties"
-              >
-                Properties
-              </button>
-              <button 
                 onClick={() => scrollToSection("testimonials")}
                 className="text-muted-foreground hover:text-primary transition-colors px-3 py-2 text-sm font-medium"
                 data-testid="nav-testimonials"
@@ -134,13 +127,6 @@ export default function Navigation() {
                 data-testid="mobile-nav-services"
               >
                 Services
-              </button>
-              <button 
-                onClick={() => scrollToSection("properties")}
-                className="block w-full text-left px-3 py-2 text-base font-medium text-muted-foreground hover:text-primary hover:bg-muted rounded-md transition-colors"
-                data-testid="mobile-nav-properties"
-              >
-                Properties
               </button>
               <button 
                 onClick={() => scrollToSection("testimonials")}
