@@ -61,7 +61,7 @@ export default function Footer() {
                   StaceyUnderwood727@gmail.com
                 </a>
               </p>
-              <p data-testid="footer-phone">(555) 123-GULF</p>
+              <p data-testid="footer-phone">(727) 501-6667</p>
               <p data-testid="footer-location">🏢 Pensacola, FL</p>
             </div>
           </div>

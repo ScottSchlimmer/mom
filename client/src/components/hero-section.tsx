@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import saintPeteBeachImage from "@assets/generated_images/Saint_Pete_Beach_sunset_scene_610390a8.png";
 
 export default function HeroSection() {
   const scrollToSection = (sectionId: string) => {
@@ -21,7 +22,7 @@ export default function HeroSection() {
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat" 
         style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')"
+          backgroundImage: `url(${saintPeteBeachImage})`
         }}
         data-testid="hero-background-image"
       />

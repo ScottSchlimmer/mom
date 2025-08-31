@@ -104,7 +104,7 @@ export default function ContactSection() {
                 <div className="text-2xl">📱</div>
                 <div>
                   <h3 className="font-semibold text-foreground">Call Us</h3>
-                  <p className="text-muted-foreground">(555) 123-GULF</p>
+                  <p className="text-muted-foreground">(727) 501-6667</p>
                 </div>
               </div>
               
